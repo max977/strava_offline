@@ -1,6 +1,6 @@
 # Strava Offline Dashboard
 
-A powerful, self-contained web application for analyzing your Strava activities offline. Upload your activity data and GPX route files to visualize performance metrics, track personal bests, and explore your activity routes on an interactive map.
+A powerful, self-contained web application for analyzing your Strava activities offline. Upload your activity data and GPX route files to visualize performance metrics, track personal bests, explore your activity routes on an interactive map, and export your filtered data as CSV.
 
 ## Features
 
@@ -13,6 +13,7 @@ A powerful, self-contained web application for analyzing your Strava activities 
 
 🔧 **Advanced Features**
 - 📅 Flexible filtering by date range, activity type, and duration
+- 📤 **Export filtered data as CSV** - download exactly the activities you are currently viewing
 - 📊 Interactive charts with hover tooltips (Distance, Activities, Type Distribution, Speed)
 - 🖱️ Click on monthly/yearly charts to filter entire dashboard in real-time
 - 🎨 Beautiful, responsive UI with dark/light mode support
@@ -97,6 +98,8 @@ No installation required! This is a single-file HTML application that runs entir
 
 All filters update in real-time - statistics, activities list, and charts refresh instantly.
 
+Below the filter controls you'll find the **Export Filtered CSV** button, which saves whatever the current filters leave visible (see [Step 5](#step-5-export-filtered-data-as-csv)).
+
 ### Step 4: View Performance Analytics
 
 #### Monthly Performance Charts
@@ -121,8 +124,31 @@ All filters update in real-time - statistics, activities list, and charts refres
 - **Total Time:** Combined duration of all activities
 - Activity-specific cards showing counts and distances per type
 
-### Step 5: Export-Ready Data
+### Step 5: Export Filtered Data as CSV
 
+Once your data is loaded and filtered the way you want, you can download it as a CSV file for use in Excel, Google Sheets, Python/pandas, R, or any other tool.
+
+1. Load your data (Step 1)
+2. Set any filters you want: activity type, date range, minimum duration, or click a month/year chart to filter
+3. Click the **"Export Filtered CSV"** button in the Filters section
+4. Your browser downloads `strava_filtered_activities_YYYY-MM-DD.csv` (the date is the day you export)
+
+#### What gets exported
+- **Exactly what you see:** the export contains the same activities that drive the stats, charts, and activities list. Change a filter and the export changes with it.
+- **No filters set:** all loaded activities are exported.
+- **All original columns:** every column from your imported Strava CSV is kept, in the original order, not just the fields shown in the dashboard.
+- **Sort order:** rows follow the dashboard's current order (newest first once the activities list has been displayed).
+- **Safe formatting:** values containing commas, quotes, or line breaks (e.g. activity names or descriptions) are properly quoted, so the file re-imports cleanly.
+- **Excel-friendly:** the file is UTF-8 with a byte-order mark, so accented characters and emoji in activity names display correctly in Excel.
+
+#### Good to know
+- If no activities match your filters (or no data is loaded yet), you'll see an error message and no file is created.
+- The export is generated entirely in your browser. Nothing is uploaded anywhere.
+- Strava's export contains a few repeated column names (for example, more than one `Elapsed Time` column). The dashboard's CSV reader keeps the last column for each repeated name, so those columns appear once in the exported file.
+- Distances in the export are in the same units as your original Strava file (meters), not the kilometers shown in the dashboard.
+- Only activity rows are exported. GPX route data is not included.
+
+#### Everything else stays live
 All data is calculated from your filtered activities:
 - Statistics update when filters change
 - Charts reflect filtered data in real-time
@@ -168,6 +194,11 @@ The dashboard automatically decompresses `.gpx.gz` files during loading.
 3. Use duration filter to find longer/shorter activities
 4. Scroll through the activities list or click to view on map
 
+### Build Custom Datasets with Export
+- Filter to a single sport and year, then export to get a ready-made dataset for your own analysis
+- Export a few different filtered views (e.g. each year's runs) and compare them side by side in a spreadsheet
+- Use the export to back up a subset of your history or share just the relevant activities with a coach
+
 ### Troubleshooting
 
 **"Route data not available"**
@@ -189,6 +220,19 @@ The dashboard automatically decompresses `.gpx.gz` files during loading.
 - Some GPX files may be corrupted (dashboard skips these)
 - Check the loaded routes count in the toast message
 
+**"No filtered activities to export"**
+- Load your data first using **Load & Analyze**
+- Your current filters may be excluding everything. Widen the date range, set the type back to "All Activities", or lower the minimum duration
+
+**CSV download doesn't start**
+- Check whether your browser is blocking downloads from the page and allow it
+- If you opened the file from a restricted location, try serving it locally (see [How to Run](#how-to-run))
+- Look in your browser's default Downloads folder for `strava_filtered_activities_*.csv`
+
+**Exported file looks wrong in Excel**
+- Use **Data → From Text/CSV** and choose UTF-8 if special characters appear garbled
+- Excel may display long numbers or dates differently than the raw values; check the cell format
+
 ## Browser Compatibility
 
 ✅ **Fully Supported**
@@ -200,6 +244,7 @@ The dashboard automatically decompresses `.gpx.gz` files during loading.
 ⚠️ **Requires Modern Browser Features**
 - ES6 JavaScript support
 - File API access
+- Blob and download support (used for CSV export)
 - LocalStorage (optional, not required)
 - Geolocation (optional, only for map centering)
 
@@ -217,11 +262,17 @@ The dashboard automatically decompresses `.gpx.gz` files during loading.
 - Chart rendering: Chart.js with responsive design
 - Map rendering: Leaflet with OpenStreetMap tiles
 
+### CSV Export
+- Built from the in-memory list of currently filtered activities
+- Fields are escaped per standard CSV rules (quotes doubled, fields with commas, quotes, or newlines wrapped in quotes)
+- Created as a UTF-8 Blob (with BOM) and downloaded through a temporary object URL that is released immediately afterwards, so no data leaves the browser
+
 ### Data Privacy
 - **100% Offline:** No server communication
 - **No tracking:** No analytics or telemetry
 - **Local processing:** All calculations on your device
 - **No storage:** Data is cleared when you close the browser
+- **Exports stay local:** exported CSV files are saved directly to your device
 
 ## Keyboard Shortcuts
 
@@ -230,11 +281,12 @@ The dashboard automatically decompresses `.gpx.gz` files during loading.
 
 ## Known Limitations
 
-1. **No export functionality** - Data is for viewing only (screenshots or browser tools can capture)
+1. **Limited export options** - You can export filtered activities as CSV, but not charts, route data (GPX), or other formats (screenshots or browser tools can capture charts)
 2. **No persistent storage** - Data resets on page refresh
 3. **Map tiles require internet** - Route display needs OpenStreetMap connection
 4. **.fit.gz not supported** - Must convert Garmin FIT files to GPX first
 5. **CSV must be from Strava** - Custom CSVs require the correct column names
+6. **Repeated CSV column names** - Duplicate headers in the Strava export collapse into one column (the last value wins)
 
 ## Contributing
 
@@ -250,13 +302,13 @@ Found a bug or have a feature request?
 ## Future Enhancements
 
 🚀 Potential features for future versions:
-- Export filtered data as CSV
 - Segment analysis and comparisons
 - Elevation profile graphs
 - Monthly goal tracking
 - Custom color themes
 - Multi-language support
 - PWA offline support
+- Additional export formats (e.g. JSON, or filtered GPX bundles)
 
 ## License
 
