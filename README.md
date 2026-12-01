@@ -13,6 +13,7 @@ A powerful, self-contained web application for analyzing your Strava activities 
 
 🔧 **Advanced Features**
 - 📅 Flexible filtering by date range, activity type, and duration
+- 🧪 **Use Demo Data** - one click loads 259 sample activities (2023-2026) with illustrative routes, so you can explore without a Strava export
 - 📤 **Export filtered data as CSV** - download exactly the activities you are currently viewing
 - 📊 Interactive charts with hover tooltips (Distance, Activities, Type Distribution, Speed)
 - 🖱️ Click on monthly/yearly charts to filter entire dashboard in real-time
@@ -56,6 +57,10 @@ No installation required! This is a single-file HTML application that runs entir
 ## How to Use
 
 ### Step 1: Load Your Data
+
+**Just exploring?** Click **"Use Demo Data"** next to "Load & Analyze" to fill the dashboard with sample activities instantly. Routes for demo activities are generated for illustration (they don't follow real roads). The same sample is available as `sample_activities.csv` if you want to try the normal CSV upload.
+
+**With your own data:**
 
 1. Open the dashboard in your browser
 2. Click **"Activities CSV"** button and select your `activities.csv` file
