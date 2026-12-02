@@ -280,6 +280,220 @@
             border-color: var(--color-primary);
         }
 
+        .goals-section {
+            background: var(--color-surface);
+            padding: 28px;
+            border-radius: var(--radius);
+            margin-bottom: 28px;
+            border: 1px solid var(--color-border);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .goals-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .goals-head h2 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .goals-head h2 i {
+            display: inline-grid;
+            place-items: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            background: rgba(30,136,229,0.12);
+            color: var(--color-primary);
+            font-size: 14px;
+        }
+
+        .goals-month {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--color-text-secondary);
+        }
+
+        .goals-month select {
+            padding: 9px 14px;
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            background: #f9fbfd;
+            color: var(--color-text);
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        .goals-layout {
+            display: grid;
+            grid-template-columns: minmax(280px, 0.9fr) 1.4fr;
+            gap: 36px;
+        }
+
+        .goals-sub {
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .goals-sub span {
+            font-weight: 500;
+            color: var(--color-text-secondary);
+        }
+
+        .goal-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 16px;
+        }
+
+        .goal-table th {
+            text-align: left;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--color-text-secondary);
+            padding: 0 6px 8px 0;
+        }
+
+        .goal-table td {
+            padding: 4px 6px 4px 0;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .goal-table input {
+            width: 100%;
+            min-width: 64px;
+            padding: 8px 10px;
+            border: 1px solid var(--color-border);
+            border-radius: 10px;
+            background: #f9fbfd;
+            font-family: inherit;
+            font-size: 14px;
+            color: var(--color-text);
+        }
+
+        .goal-table input:focus {
+            outline: none;
+            background: #fff;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 4px rgba(30,136,229,0.15);
+        }
+
+        .goals-summary {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        .goal-row {
+            margin-bottom: 18px;
+        }
+
+        .goal-top,
+        .goal-bottom {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 14px;
+        }
+
+        .goal-name { font-weight: 700; }
+        .goal-figures,
+        .goal-bottom { color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
+        .goal-bottom { font-size: 13px; align-items: center; }
+
+        .goal-track {
+            position: relative;
+            height: 10px;
+            border-radius: 99px;
+            background: #e8eef5;
+            margin: 8px 0;
+        }
+
+        .goal-fill {
+            height: 100%;
+            border-radius: 99px;
+            background: var(--color-primary);
+        }
+
+        .goal-fill.met, .goal-fill.ahead { background: var(--color-success); }
+        .goal-fill.behind { background: var(--color-warning); }
+        .goal-fill.missed { background: var(--color-error); opacity: 0.8; }
+
+        .goal-marker {
+            position: absolute;
+            top: -4px;
+            width: 2px;
+            height: 18px;
+            background: var(--color-ink);
+            border-radius: 2px;
+        }
+
+        .goal-badge {
+            padding: 2px 10px;
+            border-radius: 99px;
+            font-size: 12px;
+            font-weight: 700;
+            background: rgba(30,136,229,0.12);
+            color: var(--color-primary-dark);
+        }
+
+        .goal-badge.met, .goal-badge.ahead { background: rgba(46,158,91,0.14); color: #1f7a44; }
+        .goal-badge.behind { background: rgba(255,152,0,0.18); color: #a35d00; }
+        .goal-badge.missed { background: rgba(229,57,53,0.12); color: #b3261e; }
+
+        .goal-empty {
+            padding: 24px;
+            border: 1px dashed var(--color-border);
+            border-radius: 14px;
+            color: var(--color-text-secondary);
+            font-size: 14px;
+        }
+
+        .goal-history-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 26px 0 10px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .goal-history-head select {
+            padding: 7px 12px;
+            border: 1px solid var(--color-border);
+            border-radius: 10px;
+            background: #f9fbfd;
+            font-family: inherit;
+            font-size: 13px;
+        }
+
+        .goal-chart-wrap {
+            height: 240px;
+            position: relative;
+        }
+
+        @media (max-width: 900px) {
+            .goals-layout { grid-template-columns: 1fr; gap: 28px; }
+            .goals-section { padding: 20px; }
+        }
+
         .filters-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -803,6 +1017,36 @@
             <div class="bests-grid" id="bestsGrid"></div>
         </section>
 
+        <section class="goals-section" id="goalsSection" style="display: none;">
+            <div class="goals-head">
+                <h2><i class="fas fa-bullseye"></i> Monthly Goals</h2>
+                <div class="goals-month">
+                    <label for="goalMonth">Month</label>
+                    <select id="goalMonth" onchange="renderGoalProgress()"></select>
+                </div>
+            </div>
+            <div class="goals-layout">
+                <div>
+                    <div class="goals-sub">Your targets <span>(leave blank for no goal)</span></div>
+                    <div id="goalForm"></div>
+                    <button class="btn-demo" onclick="applySuggestedGoals()" title="Based on your last 3 months">
+                        <i class="fas fa-lightbulb"></i> Suggest goals
+                    </button>
+                </div>
+                <div>
+                    <div class="goals-summary" id="goalSummary"></div>
+                    <div id="goalProgress"></div>
+                    <div id="goalHistory">
+                        <div class="goal-history-head">
+                            <span>Last 12 months</span>
+                            <select id="goalHistorySelect" onchange="renderGoalHistory()" aria-label="Goal to chart"></select>
+                        </div>
+                        <div class="goal-chart-wrap"><canvas id="goalHistoryChart"></canvas></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <section class="main-content">
             <div class="activities-section">
                 <div class="section-header">
@@ -1036,6 +1280,7 @@
             updateActivitiesList();
             updatePersonalBests();
             updateMonthlyPerformance();
+            updateGoals();
             updateFileInfo();
 
             const totalRoutes = Object.keys(gpxData).length;
@@ -1397,6 +1642,7 @@
                 updateActivitiesList();
                 updatePersonalBests();
                 updateMonthlyPerformance();
+                updateGoals();
 
                 const totalRoutes = Object.keys(gpxData).length;
                 document.getElementById('fileInfo').textContent =
@@ -1407,6 +1653,249 @@
                 showToast('Error loading demo data: ' + error.message, 'error');
             }
         }
+
+        // ---- Monthly goals ----
+        // Only the target numbers are saved (in this browser's localStorage). Activity data is never stored.
+        const GOALS_STORAGE_KEY = 'stravaOfflineGoals';
+        const GOAL_METRICS = {
+            distance: { label: 'Distance', unit: 'km', decimals: 1 },
+            count: { label: 'Activities', unit: '', decimals: 0 },
+            hours: { label: 'Time', unit: 'h', decimals: 1 }
+        };
+        let goals = {};
+        let goalIndex = {};
+        let goalChart = null;
+
+        function loadGoals() {
+            try {
+                const parsed = JSON.parse(localStorage.getItem(GOALS_STORAGE_KEY) || '{}');
+                goals = parsed && typeof parsed === 'object' ? parsed : {};
+            } catch (e) {
+                goals = {};
+            }
+        }
+
+        function saveGoals() {
+            try {
+                localStorage.setItem(GOALS_STORAGE_KEY, JSON.stringify(goals));
+            } catch (e) {
+                // Storage unavailable: goals still work for this session
+            }
+        }
+
+        function goalEsc(text) {
+            return String(text).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+
+        function goalMonthLabel(key, short) {
+            const [y, m] = key.split('-').map(Number);
+            return new Date(y, m - 1, 1).toLocaleDateString('en-US',
+                short ? { month: 'short', year: '2-digit' } : { month: 'long', year: 'numeric' });
+        }
+
+        function goalTypes() {
+            return ['All', ...Array.from(new Set(activities.map(a => a['Activity Type']))).sort()];
+        }
+
+        // Goals look at ALL loaded activities, so the type/date filters don't change them
+        function buildGoalIndex() {
+            goalIndex = {};
+            activities.forEach(a => {
+                const d = new Date(a['Activity Date']);
+                if (isNaN(d)) return;
+                const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+                const month = (goalIndex[key] = goalIndex[key] || {});
+                const t = a['Activity Type'];
+                const e = (month[t] = month[t] || { distance: 0, count: 0, seconds: 0 });
+                e.distance += (parseFloat(a['Distance']) || 0) / 1000;
+                e.count++;
+                e.seconds += parseInt(a['Elapsed Time']) || 0;
+            });
+        }
+
+        function goalTotals(key, type) {
+            const month = goalIndex[key] || {};
+            const parts = type === 'All' ? Object.values(month) : (month[type] ? [month[type]] : []);
+            const sum = { distance: 0, count: 0, hours: 0 };
+            parts.forEach(p => { sum.distance += p.distance; sum.count += p.count; sum.hours += p.seconds / 3600; });
+            return sum;
+        }
+
+        function formatGoalValue(metric, value) {
+            const m = GOAL_METRICS[metric];
+            return value.toFixed(m.decimals) + (m.unit ? ' ' + m.unit : '');
+        }
+
+        function goalDefs() {
+            const defs = [];
+            goalTypes().forEach(type => Object.keys(GOAL_METRICS).forEach(metric => {
+                const target = goals[type] && goals[type][metric];
+                if (target > 0) defs.push({ type, metric, target });
+            }));
+            return defs;
+        }
+
+        function goalName(def) {
+            return `${def.type === 'All' ? 'All sports' : def.type} · ${GOAL_METRICS[def.metric].label}`;
+        }
+
+        function renderGoalForm() {
+            const metrics = Object.keys(GOAL_METRICS);
+            const head = metrics.map(m => `<th>${GOAL_METRICS[m].label}${GOAL_METRICS[m].unit ? ' (' + GOAL_METRICS[m].unit + ')' : ''}</th>`).join('');
+            const rows = goalTypes().map(type => {
+                const cells = metrics.map(m => {
+                    const v = goals[type] && goals[type][m] ? goals[type][m] : '';
+                    return `<td><input type="number" min="0" step="any" placeholder="–" value="${v}" data-type="${goalEsc(type)}" data-metric="${m}" aria-label="${goalEsc(type)} ${GOAL_METRICS[m].label} goal"></td>`;
+                }).join('');
+                return `<tr><td>${type === 'All' ? 'All sports' : goalEsc(type)}</td>${cells}</tr>`;
+            }).join('');
+            document.getElementById('goalForm').innerHTML =
+                `<table class="goal-table"><thead><tr><th></th>${head}</tr></thead><tbody>${rows}</tbody></table>`;
+        }
+
+        document.getElementById('goalForm').addEventListener('change', event => {
+            const input = event.target;
+            if (!input.dataset || !input.dataset.metric) return;
+            const type = input.dataset.type, metric = input.dataset.metric;
+            const value = parseFloat(input.value);
+            if (value > 0) {
+                goals[type] = goals[type] || {};
+                goals[type][metric] = value;
+            } else if (goals[type]) {
+                delete goals[type][metric];
+                if (Object.keys(goals[type]).length === 0) delete goals[type];
+                input.value = '';
+            }
+            saveGoals();
+            renderGoalProgress();
+        });
+
+        function goalStatus(actual, target, fraction, isCurrent) {
+            if (actual >= target) return { cls: 'met', label: 'Goal met' };
+            if (!isCurrent) return { cls: 'missed', label: 'Missed' };
+            const expected = target * fraction;
+            if (actual >= expected * 1.1) return { cls: 'ahead', label: 'Ahead of pace' };
+            if (actual >= expected * 0.9) return { cls: '', label: 'On pace' };
+            return { cls: 'behind', label: 'Behind pace' };
+        }
+
+        function renderGoalProgress() {
+            const key = document.getElementById('goalMonth').value;
+            const defs = goalDefs();
+            const progress = document.getElementById('goalProgress');
+            const summary = document.getElementById('goalSummary');
+            const history = document.getElementById('goalHistory');
+
+            if (defs.length === 0) {
+                summary.textContent = '';
+                progress.innerHTML = `<div class="goal-empty">No goals set yet. Enter a target on the left, or let the dashboard suggest some based on your recent months.</div>`;
+                history.style.display = 'none';
+                return;
+            }
+            history.style.display = 'block';
+
+            const now = new Date();
+            const [y, m] = key.split('-').map(Number);
+            const isCurrent = y === now.getFullYear() && m === now.getMonth() + 1;
+            const fraction = isCurrent ? now.getDate() / new Date(y, m, 0).getDate() : 1;
+
+            let met = 0;
+            progress.innerHTML = defs.map(def => {
+                const actual = goalTotals(key, def.type)[def.metric];
+                const pct = Math.round((actual / def.target) * 100);
+                const status = goalStatus(actual, def.target, fraction, isCurrent);
+                if (actual >= def.target) met++;
+                return `<div class="goal-row">
+                    <div class="goal-top"><span class="goal-name">${goalEsc(goalName(def))}</span><span class="goal-figures">${formatGoalValue(def.metric, actual)} of ${formatGoalValue(def.metric, def.target)}</span></div>
+                    <div class="goal-track"><div class="goal-fill ${status.cls}" style="width:${Math.min(100, pct)}%"></div>${isCurrent ? `<span class="goal-marker" style="left:${(fraction * 100).toFixed(1)}%" title="Where you’d be on an even pace"></span>` : ''}</div>
+                    <div class="goal-bottom"><span class="goal-badge ${status.cls}">${status.label}</span><span>${pct}%</span></div>
+                </div>`;
+            }).join('');
+            summary.textContent = `${met} of ${defs.length} ${defs.length === 1 ? 'goal' : 'goals'} met in ${goalMonthLabel(key)}`;
+
+            const select = document.getElementById('goalHistorySelect');
+            const previous = select.value;
+            select.innerHTML = defs.map(d => `<option value="${goalEsc(d.type)}|${d.metric}">${goalEsc(goalName(d))}</option>`).join('');
+            if (Array.from(select.options).some(o => o.value === previous)) select.value = previous;
+            renderGoalHistory();
+        }
+
+        function renderGoalHistory() {
+            const key = document.getElementById('goalMonth').value;
+            const sel = document.getElementById('goalHistorySelect').value;
+            if (!key || !sel) return;
+            const cut = sel.lastIndexOf('|');
+            const rawType = sel.slice(0, cut), metric = sel.slice(cut + 1);
+            const type = rawType.replace(/&(amp|lt|gt|quot|#39);/g, (_, e) => ({ amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'" }[e]));
+            const target = goals[type] && goals[type][metric];
+            if (!target) return;
+
+            const [y, m] = key.split('-').map(Number);
+            const labels = [], values = [];
+            for (let i = 11; i >= 0; i--) {
+                const d = new Date(y, m - 1 - i, 1);
+                const k = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+                labels.push(goalMonthLabel(k, true));
+                values.push(+goalTotals(k, type)[metric].toFixed(2));
+            }
+
+            if (goalChart) goalChart.destroy();
+            goalChart = new Chart(document.getElementById('goalHistoryChart'), {
+                data: {
+                    labels,
+                    datasets: [
+                        { type: 'bar', label: GOAL_METRICS[metric].label, data: values,
+                          backgroundColor: values.map(v => v >= target ? 'rgba(46,158,91,0.75)' : 'rgba(33,150,243,0.75)'), borderRadius: 6 },
+                        { type: 'line', label: 'Goal', data: labels.map(() => target), borderColor: '#FF9800',
+                          borderDash: [6, 4], borderWidth: 2, pointRadius: 0 }
+                    ]
+                },
+                options: { responsive: true, maintainAspectRatio: false,
+                           plugins: { legend: { position: 'bottom' } }, scales: { y: { beginAtZero: true } } }
+            });
+        }
+
+        // Suggest goals ~10% above the average of the last 3 months with data
+        function applySuggestedGoals() {
+            const keys = Object.keys(goalIndex).sort().reverse().slice(0, 3);
+            if (keys.length === 0) return;
+            const suggested = {};
+            goalTypes().forEach(type => {
+                const avg = { distance: 0, count: 0, hours: 0 };
+                keys.forEach(k => { const t = goalTotals(k, type); avg.distance += t.distance; avg.count += t.count; avg.hours += t.hours; });
+                Object.keys(avg).forEach(k => { avg[k] = (avg[k] / keys.length) * 1.1; });
+                if (avg.distance <= 0) return;
+                suggested[type] = { distance: Math.max(5, Math.round(avg.distance / 5) * 5) };
+                if (type === 'All') {
+                    suggested[type].count = Math.max(1, Math.round(avg.count));
+                    suggested[type].hours = Math.max(1, Math.round(avg.hours));
+                }
+            });
+            goals = suggested;
+            saveGoals();
+            renderGoalForm();
+            renderGoalProgress();
+            showToast('Suggested goals set from your last 3 months');
+        }
+
+        function updateGoals() {
+            const section = document.getElementById('goalsSection');
+            buildGoalIndex();
+            const keys = Object.keys(goalIndex).sort().reverse();
+            if (keys.length === 0) {
+                section.style.display = 'none';
+                return;
+            }
+            section.style.display = 'block';
+            const select = document.getElementById('goalMonth');
+            const previous = select.value;
+            select.innerHTML = keys.map(k => `<option value="${k}">${goalMonthLabel(k)}</option>`).join('');
+            select.value = keys.includes(previous) ? previous : keys[0];
+            renderGoalForm();
+            renderGoalProgress();
+        }
+
+        loadGoals();
 
         // Apply filters
         function applyFilters() {

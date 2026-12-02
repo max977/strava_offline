@@ -14,6 +14,7 @@ A powerful, self-contained web application for analyzing your Strava activities 
 🔧 **Advanced Features**
 - 📅 Flexible filtering by date range, activity type, and duration
 - 🧪 **Use Demo Data** - one click loads 259 sample activities (2023-2026) with illustrative routes, so you can explore without a Strava export
+- 🎯 **Monthly goal tracking** - set distance, activity-count and time targets (overall or per sport), see progress and pace, and review the last 12 months
 - 📤 **Export filtered data as CSV** - download exactly the activities you are currently viewing
 - 📊 Interactive charts with hover tooltips (Distance, Activities, Type Distribution, Speed)
 - 🖱️ Click on monthly/yearly charts to filter entire dashboard in real-time
@@ -122,6 +123,17 @@ Below the filter controls you'll find the **Export Filtered CSV** button, which 
 - **Yearly Average Speed:** Speed trends across years
 
 **Interactive Feature:** Click any bar or point on the first three yearly charts to filter to just that year.
+
+#### Monthly Goals
+The **Monthly Goals** card sits below Personal Bests.
+
+1. Pick a month (defaults to your most recent month with data).
+2. Enter targets in the table: **Distance (km)**, **Activities** and **Time (h)**, for all sports combined or for a single sport. Leave a box blank for no goal.
+3. Watch the progress bars. For the current calendar month, a marker shows where you'd be on an even pace and each goal is labelled *Ahead of pace*, *On pace* or *Behind pace*. Past months show *Goal met* or *Missed*.
+4. Use the dropdown above the chart to see the last 12 months against a goal (green bars = goal met, dashed line = target).
+5. Not sure what to aim for? Click **Suggest goals** to set targets about 10% above your average of the last 3 months.
+
+Goals always use *all* loaded activities, so the type, date and chart filters don't change them. Your target numbers are saved in your browser (localStorage) so they're still there next time. Your activity data is never saved. If your browser blocks storage, goals still work until you close the tab.
 
 #### Overview Statistics
 - **Total Activities:** Number of activities in current filter
@@ -259,7 +271,7 @@ The dashboard automatically decompresses `.gpx.gz` files during loading.
 - **Single-file HTML application** - No build process or dependencies
 - **External libraries:** Leaflet (mapping), Chart.js (analytics), Pako (GZ decompression)
 - **Data processing:** All calculations happen in-browser
-- **Storage:** No persistent storage (data cleared on page refresh)
+- **Storage:** Activity data is never stored (cleared on page refresh). Only your monthly goal targets are saved in localStorage
 
 ### Performance
 - CSV parsing: Custom parser handles quoted values
@@ -276,7 +288,7 @@ The dashboard automatically decompresses `.gpx.gz` files during loading.
 - **100% Offline:** No server communication
 - **No tracking:** No analytics or telemetry
 - **Local processing:** All calculations on your device
-- **No storage:** Data is cleared when you close the browser
+- **No activity storage:** Activity data is cleared when you close the browser. Only your goal targets (plain numbers) are saved locally in your browser
 - **Exports stay local:** exported CSV files are saved directly to your device
 
 ## Keyboard Shortcuts
@@ -287,7 +299,7 @@ The dashboard automatically decompresses `.gpx.gz` files during loading.
 ## Known Limitations
 
 1. **Limited export options** - You can export filtered activities as CSV, but not charts, route data (GPX), or other formats (screenshots or browser tools can capture charts)
-2. **No persistent storage** - Data resets on page refresh
+2. **No persistent activity storage** - Data resets on page refresh (only goal targets persist)
 3. **Map tiles require internet** - Route display needs OpenStreetMap connection
 4. **.fit.gz not supported** - Must convert Garmin FIT files to GPX first
 5. **CSV must be from Strava** - Custom CSVs require the correct column names
@@ -309,7 +321,6 @@ Found a bug or have a feature request?
 🚀 Potential features for future versions:
 - Segment analysis and comparisons
 - Elevation profile graphs
-- Monthly goal tracking
 - Custom color themes
 - Multi-language support
 - PWA offline support
