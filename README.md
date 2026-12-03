@@ -14,6 +14,7 @@ A powerful, self-contained web application for analyzing your Strava activities 
 🔧 **Advanced Features**
 - 📅 Flexible filtering by date range, activity type, and duration
 - 🧪 **Use Demo Data** - one click loads 259 sample activities (2023-2026) with illustrative routes, so you can explore without a Strava export
+- 🎨 **Color themes** - six built-in themes (two dark) plus a custom accent color picker, remembered between visits
 - 🎯 **Monthly goal tracking** - set distance, activity-count and time targets (overall or per sport), see progress and pace, and review the last 12 months
 - 📤 **Export filtered data as CSV** - download exactly the activities you are currently viewing
 - 📊 Interactive charts with hover tooltips (Distance, Activities, Type Distribution, Speed)
@@ -172,6 +173,17 @@ All data is calculated from your filtered activities:
 - Personal bests recalculate based on current filters
 - No data is stored or transmitted
 
+## Customize the Look
+
+Click the **Theme** button in the top-right of the header to open the theme picker.
+
+- **Presets:** Classic, Midnight (dark), Graphite (dark), Forest, Sunset and Violet. Dark themes also darken the map tiles and chart text so everything stays readable.
+- **Custom accent color:** pick any color with the color box. It recolors buttons, highlights and the distance charts on top of the current theme. Text on buttons switches between light and dark automatically so it stays legible, even on a bright yellow accent.
+- **Reset:** click **Reset** to return to the theme's own accent. Choosing a preset also clears any custom accent.
+- **Remembered:** your choice is saved in this browser (localStorage) and applied on your next visit. Nothing else about you is stored. If your browser blocks storage, the theme still works until you close the tab.
+
+Activity colors (red = run, orange = ride, blue = swim) stay the same in every theme so routes and charts remain easy to read.
+
 ## File Format Requirements
 
 ### Activities CSV
@@ -271,7 +283,7 @@ The dashboard automatically decompresses `.gpx.gz` files during loading.
 - **Single-file HTML application** - No build process or dependencies
 - **External libraries:** Leaflet (mapping), Chart.js (analytics), Pako (GZ decompression)
 - **Data processing:** All calculations happen in-browser
-- **Storage:** Activity data is never stored (cleared on page refresh). Only your monthly goal targets are saved in localStorage
+- **Storage:** Activity data is never stored (cleared on page refresh). Only your monthly goal targets and theme choice are saved in localStorage
 
 ### Performance
 - CSV parsing: Custom parser handles quoted values
@@ -288,7 +300,7 @@ The dashboard automatically decompresses `.gpx.gz` files during loading.
 - **100% Offline:** No server communication
 - **No tracking:** No analytics or telemetry
 - **Local processing:** All calculations on your device
-- **No activity storage:** Activity data is cleared when you close the browser. Only your goal targets (plain numbers) are saved locally in your browser
+- **No activity storage:** Activity data is cleared when you close the browser. Only your goal targets (plain numbers) and your theme choice are saved locally in your browser
 - **Exports stay local:** exported CSV files are saved directly to your device
 
 ## Keyboard Shortcuts
@@ -299,7 +311,7 @@ The dashboard automatically decompresses `.gpx.gz` files during loading.
 ## Known Limitations
 
 1. **Limited export options** - You can export filtered activities as CSV, but not charts, route data (GPX), or other formats (screenshots or browser tools can capture charts)
-2. **No persistent activity storage** - Data resets on page refresh (only goal targets persist)
+2. **No persistent activity storage** - Data resets on page refresh (only goal targets and your theme choice persist)
 3. **Map tiles require internet** - Route display needs OpenStreetMap connection
 4. **.fit.gz not supported** - Must convert Garmin FIT files to GPX first
 5. **CSV must be from Strava** - Custom CSVs require the correct column names
@@ -321,7 +333,6 @@ Found a bug or have a feature request?
 🚀 Potential features for future versions:
 - Segment analysis and comparisons
 - Elevation profile graphs
-- Custom color themes
 - Multi-language support
 - PWA offline support
 - Additional export formats (e.g. JSON, or filtered GPX bundles)

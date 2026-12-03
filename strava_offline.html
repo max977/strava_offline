@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="icon" href="favicon.ico">
+    <script>try{var __t=JSON.parse(localStorage.getItem('stravaOfflineTheme')||'{}').theme;if(__t)document.documentElement.setAttribute('data-theme',__t)}catch(e){}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -27,10 +28,209 @@
             --color-swim: #2196F3;
             --color-ink: #0e1a2b;
             --color-ink-muted: #9fb1c9;
-            --shadow-sm: 0 1px 2px rgba(14,26,43,0.05), 0 4px 14px -6px rgba(14,26,43,0.10);
-            --shadow-md: 0 10px 28px -12px rgba(14,26,43,0.28);
-            --shadow-lg: 0 18px 40px -14px rgba(14,26,43,0.45);
+            --shadow-sm: 0 1px 2px rgba(var(--shadow-rgb),0.05), 0 4px 14px -6px rgba(var(--shadow-rgb),0.10);
+            --shadow-md: 0 10px 28px -12px rgba(var(--shadow-rgb),0.28);
+            --shadow-lg: 0 18px 40px -14px rgba(var(--shadow-rgb),0.45);
             --radius: 16px;
+        }
+
+        /* ---- Color themes: each theme only overrides these variables ---- */
+        :root {
+            --color-surface-2: #f9fbfd;
+            --color-border-strong: #b9c6d6;
+            --color-primary-hover: #2f98f2;
+            --color-primary-text: #1565c0;
+            --color-primary-rgb: 30, 136, 229;
+            --color-on-primary: #ffffff;
+            --color-track: #e8eef5;
+            --color-disabled: #c5cfdb;
+            --color-map-bg: #eaf0f6;
+            --shadow-rgb: 14, 26, 43;
+            --text-rgb: 14, 26, 43;
+            --badge-ok-text: #1f7a44;
+            --badge-warn-text: #a35d00;
+            --badge-bad-text: #b3261e;
+            color-scheme: light;
+        }
+
+        :root[data-theme="midnight"] {
+            --color-bg: #0a1220; --color-surface: #111d30; --color-surface-2: #0d1829;
+            --color-text: #eaf1fa; --color-text-secondary: #9fb1c9;
+            --color-border: #22324b; --color-border-strong: #34476a;
+            --color-primary: #4aa3f5; --color-primary-hover: #66b4f8; --color-primary-text: #7cc0fb;
+            --color-primary-rgb: 74, 163, 245; --color-on-primary: #04101e;
+            --color-ink: #060b15; --color-ink-muted: #8aa0bd;
+            --color-track: #1c2b43; --color-disabled: #2a3b57; --color-map-bg: #0d1829;
+            --shadow-rgb: 0, 0, 0; --text-rgb: 234, 241, 250;
+            --badge-ok-text: #5fd18b; --badge-warn-text: #ffb74d; --badge-bad-text: #ff8a80;
+            color-scheme: dark;
+        }
+
+        :root[data-theme="graphite"] {
+            --color-bg: #121316; --color-surface: #1b1d22; --color-surface-2: #16181c;
+            --color-text: #eceef2; --color-text-secondary: #9aa1ad;
+            --color-border: #2a2d35; --color-border-strong: #3a3e49;
+            --color-primary: #f5a524; --color-primary-hover: #ffb83d; --color-primary-text: #ffc34d;
+            --color-primary-rgb: 245, 165, 36; --color-on-primary: #1a1100;
+            --color-ink: #0c0d0f; --color-ink-muted: #8b919c;
+            --color-track: #262930; --color-disabled: #33363f; --color-map-bg: #16181c;
+            --shadow-rgb: 0, 0, 0; --text-rgb: 236, 238, 242;
+            --badge-ok-text: #5fd18b; --badge-warn-text: #ffb74d; --badge-bad-text: #ff8a80;
+            color-scheme: dark;
+        }
+
+        :root[data-theme="forest"] {
+            --color-bg: #f1f7f3; --color-surface: #ffffff; --color-surface-2: #f7fbf8;
+            --color-text: #10241a; --color-text-secondary: #4f665a;
+            --color-border: #d3e3d9; --color-border-strong: #b2cbbb;
+            --color-primary: #1b7f45; --color-primary-hover: #249653; --color-primary-text: #166b3a;
+            --color-primary-rgb: 27, 127, 69; --color-on-primary: #ffffff;
+            --color-ink: #0e2a1b; --color-ink-muted: #9cc4ae;
+            --color-track: #e1eee6; --color-disabled: #c3d3c9; --color-map-bg: #e6f0ea;
+            --shadow-rgb: 10, 36, 22; --text-rgb: 16, 36, 26;
+        }
+
+        :root[data-theme="sunset"] {
+            --color-bg: #fbf6f1; --color-surface: #ffffff; --color-surface-2: #fffaf5;
+            --color-text: #2a1810; --color-text-secondary: #7a5d4e;
+            --color-border: #ecdccf; --color-border-strong: #d9c1ae;
+            --color-primary: #cf4a08; --color-primary-hover: #de5a14; --color-primary-text: #b84508;
+            --color-primary-rgb: 207, 74, 8; --color-on-primary: #ffffff;
+            --color-ink: #2a1410; --color-ink-muted: #d4aa96;
+            --color-track: #f3e6da; --color-disabled: #dccbbd; --color-map-bg: #f3e9e0;
+            --shadow-rgb: 42, 24, 16; --text-rgb: 42, 24, 16;
+        }
+
+        :root[data-theme="violet"] {
+            --color-bg: #f5f3fb; --color-surface: #ffffff; --color-surface-2: #faf9fe;
+            --color-text: #1a1433; --color-text-secondary: #5f5a7a;
+            --color-border: #e0dcf0; --color-border-strong: #c6c0e0;
+            --color-primary: #6d4aff; --color-primary-hover: #8062ff; --color-primary-text: #5a38e0;
+            --color-primary-rgb: 109, 74, 255; --color-on-primary: #ffffff;
+            --color-ink: #1b1433; --color-ink-muted: #aaa3d1;
+            --color-track: #ebe8f7; --color-disabled: #cdc8e2; --color-map-bg: #ece9f7;
+            --shadow-rgb: 27, 20, 51; --text-rgb: 26, 20, 51;
+        }
+
+        /* Dark themes: keep the light OpenStreetMap tiles from glaring */
+        :root[data-theme="midnight"] .leaflet-tile-pane,
+        :root[data-theme="graphite"] .leaflet-tile-pane {
+            filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.9);
+        }
+
+        /* Theme picker (header) */
+        .theme-switcher {
+            position: absolute;
+            top: -6px;
+            right: 24px;
+            z-index: 20;
+        }
+
+        button.theme-toggle {
+            background: rgba(255,255,255,0.08);
+            color: #f1f6fc;
+            border: 1px solid rgba(159,177,201,0.35);
+            box-shadow: none;
+            padding: 9px 16px;
+        }
+
+        button.theme-toggle:hover {
+            background: rgba(255,255,255,0.16);
+            border-color: #fff;
+        }
+
+        .theme-panel {
+            position: absolute;
+            right: 0;
+            top: calc(100% + 10px);
+            width: 300px;
+            padding: 18px;
+            background: var(--color-surface);
+            color: var(--color-text);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .theme-panel[hidden] { display: none; }
+
+        .theme-panel-title {
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .theme-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+
+        button.theme-swatch {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            padding: 8px 10px;
+            background: var(--color-surface-2);
+            color: var(--color-text);
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            box-shadow: none;
+            font-size: 13px;
+        }
+
+        button.theme-swatch:hover {
+            background: var(--color-surface-2);
+            border-color: var(--color-border-strong);
+            transform: none;
+        }
+
+        button.theme-swatch[aria-pressed="true"] {
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(var(--color-primary-rgb), 0.25);
+        }
+
+        .theme-dot {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            border: 1px solid rgba(128,128,128,0.35);
+            flex-shrink: 0;
+        }
+
+        .theme-custom {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid var(--color-border);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .theme-custom label { flex: 1; }
+
+        .theme-custom input[type="color"] {
+            width: 44px;
+            height: 34px;
+            padding: 2px;
+            border: 1px solid var(--color-border);
+            border-radius: 10px;
+            background: var(--color-surface-2);
+            cursor: pointer;
+        }
+
+        .theme-hint {
+            margin-top: 10px;
+            font-size: 12px;
+            color: var(--color-text-secondary);
+        }
+
+        @media (max-width: 768px) {
+            .theme-switcher { position: static; margin-top: 18px; }
+            .theme-panel { left: 0; right: auto; width: min(320px, calc(100vw - 32px)); }
         }
 
         * {
@@ -65,7 +265,7 @@
 
         header {
             position: relative;
-            overflow: hidden;
+            z-index: 50;
             background: var(--color-ink);
             color: #f1f6fc;
             padding: 44px 0 52px;
@@ -118,7 +318,8 @@
             border-radius: 14px;
             background: var(--color-primary);
             font-size: 20px;
-            box-shadow: 0 10px 26px -8px rgba(30,136,229,0.8);
+            box-shadow: 0 10px 26px -8px rgba(var(--color-primary-rgb),0.8);
+            color: var(--color-on-primary);
         }
 
         header p {
@@ -176,7 +377,7 @@
             width: 32px;
             height: 32px;
             border-radius: 10px;
-            background: rgba(30,136,229,0.12);
+            background: rgba(var(--color-primary-rgb),0.12);
             color: var(--color-primary);
             font-size: 14px;
         }
@@ -209,7 +410,7 @@
             gap: 10px;
             padding: 11px 20px;
             background: var(--color-surface);
-            color: var(--color-primary-dark);
+            color: var(--color-primary-text);
             border: 1px solid var(--color-border);
             border-radius: 12px;
             cursor: pointer;
@@ -220,7 +421,7 @@
 
         .file-input-label:hover {
             border-color: var(--color-primary);
-            background: rgba(30,136,229,0.06);
+            background: rgba(var(--color-primary-rgb),0.06);
         }
 
         .file-input-wrapper:focus-within .file-input-label {
@@ -241,19 +442,19 @@
             gap: 10px;
             padding: 11px 22px;
             background: var(--color-primary);
-            color: white;
+            color: var(--color-on-primary);
             border: none;
             border-radius: 12px;
             cursor: pointer;
             font-family: inherit;
             font-weight: 600;
             font-size: 14px;
-            box-shadow: 0 8px 22px -8px rgba(30,136,229,0.7);
+            box-shadow: 0 8px 22px -8px rgba(var(--color-primary-rgb),0.7);
             transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
         }
 
         button:hover {
-            background: #2f98f2;
+            background: var(--color-primary-hover);
             transform: translateY(-1px);
         }
 
@@ -262,7 +463,7 @@
         }
 
         button:disabled {
-            background: #c5cfdb;
+            background: var(--color-disabled);
             box-shadow: none;
             cursor: not-allowed;
             transform: none;
@@ -270,13 +471,13 @@
 
         button.btn-demo {
             background: var(--color-surface);
-            color: var(--color-primary-dark);
+            color: var(--color-primary-text);
             border: 1px solid var(--color-border);
             box-shadow: none;
         }
 
         button.btn-demo:hover {
-            background: rgba(30,136,229,0.06);
+            background: rgba(var(--color-primary-rgb),0.06);
             border-color: var(--color-primary);
         }
 
@@ -313,7 +514,7 @@
             width: 32px;
             height: 32px;
             border-radius: 10px;
-            background: rgba(30,136,229,0.12);
+            background: rgba(var(--color-primary-rgb),0.12);
             color: var(--color-primary);
             font-size: 14px;
         }
@@ -331,7 +532,7 @@
             padding: 9px 14px;
             border: 1px solid var(--color-border);
             border-radius: 12px;
-            background: #f9fbfd;
+            background: var(--color-surface-2);
             color: var(--color-text);
             font-family: inherit;
             font-size: 14px;
@@ -380,7 +581,7 @@
             padding: 8px 10px;
             border: 1px solid var(--color-border);
             border-radius: 10px;
-            background: #f9fbfd;
+            background: var(--color-surface-2);
             font-family: inherit;
             font-size: 14px;
             color: var(--color-text);
@@ -388,9 +589,9 @@
 
         .goal-table input:focus {
             outline: none;
-            background: #fff;
+            background: var(--color-surface);
             border-color: var(--color-primary);
-            box-shadow: 0 0 0 4px rgba(30,136,229,0.15);
+            box-shadow: 0 0 0 4px rgba(var(--color-primary-rgb),0.15);
         }
 
         .goals-summary {
@@ -420,7 +621,7 @@
             position: relative;
             height: 10px;
             border-radius: 99px;
-            background: #e8eef5;
+            background: var(--color-track);
             margin: 8px 0;
         }
 
@@ -439,7 +640,7 @@
             top: -4px;
             width: 2px;
             height: 18px;
-            background: var(--color-ink);
+            background: var(--color-text);
             border-radius: 2px;
         }
 
@@ -448,13 +649,13 @@
             border-radius: 99px;
             font-size: 12px;
             font-weight: 700;
-            background: rgba(30,136,229,0.12);
-            color: var(--color-primary-dark);
+            background: rgba(var(--color-primary-rgb),0.12);
+            color: var(--color-primary-text);
         }
 
-        .goal-badge.met, .goal-badge.ahead { background: rgba(46,158,91,0.14); color: #1f7a44; }
-        .goal-badge.behind { background: rgba(255,152,0,0.18); color: #a35d00; }
-        .goal-badge.missed { background: rgba(229,57,53,0.12); color: #b3261e; }
+        .goal-badge.met, .goal-badge.ahead { background: rgba(46,158,91,0.14); color: var(--badge-ok-text); }
+        .goal-badge.behind { background: rgba(255,152,0,0.18); color: var(--badge-warn-text); }
+        .goal-badge.missed { background: rgba(229,57,53,0.12); color: var(--badge-bad-text); }
 
         .goal-empty {
             padding: 24px;
@@ -479,7 +680,7 @@
             padding: 7px 12px;
             border: 1px solid var(--color-border);
             border-radius: 10px;
-            background: #f9fbfd;
+            background: var(--color-surface-2);
             font-family: inherit;
             font-size: 13px;
         }
@@ -518,7 +719,7 @@
             border: 1px solid var(--color-border);
             border-radius: 12px;
             font-size: 14px;
-            background: #f9fbfd;
+            background: var(--color-surface-2);
             color: var(--color-text);
             font-family: inherit;
             transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
@@ -526,15 +727,15 @@
 
         .filter-group select:hover,
         .filter-group input:hover {
-            border-color: #b9c6d6;
+            border-color: var(--color-border-strong);
         }
 
         .filter-group select:focus,
         .filter-group input:focus {
             outline: none;
-            background: #fff;
+            background: var(--color-surface);
             border-color: var(--color-primary);
-            box-shadow: 0 0 0 4px rgba(30,136,229,0.15);
+            box-shadow: 0 0 0 4px rgba(var(--color-primary-rgb),0.15);
         }
 
         .export-controls {
@@ -626,7 +827,7 @@
             max-height: 600px;
             overflow-y: auto;
             scrollbar-width: thin;
-            scrollbar-color: #c5cfdb transparent;
+            scrollbar-color: var(--color-disabled) transparent;
         }
 
         .activity-item {
@@ -638,7 +839,7 @@
         }
 
         .activity-item:hover {
-            background: rgba(30,136,229,0.06);
+            background: rgba(var(--color-primary-rgb),0.06);
             border-left-color: var(--color-primary);
         }
 
@@ -696,7 +897,7 @@
         #map {
             width: 100%;
             height: 600px;
-            background: #eaf0f6;
+            background: var(--color-map-bg);
         }
 
         .map-placeholder {
@@ -707,8 +908,8 @@
             color: var(--color-text-secondary);
             font-size: 15px;
             background-image:
-                linear-gradient(rgba(14,26,43,0.05) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(14,26,43,0.05) 1px, transparent 1px);
+                linear-gradient(rgba(var(--text-rgb),0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(var(--text-rgb),0.06) 1px, transparent 1px);
             background-size: 40px 40px;
         }
 
@@ -732,7 +933,7 @@
 
         .best-item {
             padding: 18px;
-            background: #f9fbfd;
+            background: var(--color-surface-2);
             border: 1px solid var(--color-border);
             border-left: 4px solid var(--color-primary);
             border-radius: 14px;
@@ -741,7 +942,7 @@
         }
 
         .best-item:hover {
-            background: #fff;
+            background: var(--color-surface);
             border-color: var(--color-primary);
             transform: translateY(-2px);
             box-shadow: var(--shadow-md);
@@ -784,7 +985,7 @@
             display: inline-block;
             width: 20px;
             height: 20px;
-            border: 3px solid rgba(30,136,229,0.2);
+            border: 3px solid rgba(var(--color-primary-rgb),0.2);
             border-radius: 50%;
             border-top-color: var(--color-primary);
             animation: spin 0.8s linear infinite;
@@ -827,7 +1028,7 @@
             font-size: 13px;
             color: var(--color-text-secondary);
             padding: 10px 24px;
-            background: #f9fbfd;
+            background: var(--color-surface-2);
             border-top: 1px solid var(--color-border);
         }
 
@@ -838,7 +1039,7 @@
         }
 
         .chart-container {
-            background: #f9fbfd;
+            background: var(--color-surface-2);
             padding: 18px;
             border-radius: 14px;
             border: 1px solid var(--color-border);
@@ -848,8 +1049,8 @@
         }
 
         .chart-container:hover {
-            background: #fff;
-            border-color: #b9c6d6;
+            background: var(--color-surface);
+            border-color: var(--color-border-strong);
             box-shadow: var(--shadow-md);
         }
 
@@ -859,13 +1060,13 @@
 
         .clickable-chart:hover {
             border-color: var(--color-primary);
-            background: #fff;
+            background: var(--color-surface);
         }
 
         .chart-container.active-filter {
-            background: rgba(30,136,229,0.08);
+            background: rgba(var(--color-primary-rgb),0.08);
             border-color: var(--color-primary);
-            box-shadow: 0 0 0 3px rgba(30,136,229,0.28);
+            box-shadow: 0 0 0 3px rgba(var(--color-primary-rgb),0.28);
         }
 
         .chart-header {
@@ -946,6 +1147,21 @@
         <div class="container">
             <h1><i class="fas fa-map-pin"></i> Strava Offline Dashboard</h1>
             <p>Track your activities offline with local data</p>
+            <div class="theme-switcher">
+                <button type="button" class="theme-toggle" id="themeToggle" aria-haspopup="true" aria-expanded="false" aria-controls="themePanel">
+                    <i class="fas fa-palette"></i> Theme
+                </button>
+                <div class="theme-panel" id="themePanel" role="dialog" aria-label="Color theme" hidden>
+                    <div class="theme-panel-title">Choose a theme</div>
+                    <div class="theme-options" id="themeOptions"></div>
+                    <div class="theme-custom">
+                        <label for="themeAccent">Custom accent color</label>
+                        <input type="color" id="themeAccent" value="#1e88e5">
+                        <button type="button" class="btn-demo" id="themeReset" title="Back to the theme's own accent">Reset</button>
+                    </div>
+                    <div class="theme-hint">Your choice is remembered in this browser.</div>
+                </div>
+            </div>
         </div>
     </header>
 
@@ -1654,6 +1870,128 @@
             }
         }
 
+        // ---- Color themes ----
+        // The colors themselves live in CSS (:root[data-theme="..."]); only the theme choice and
+        // an optional custom accent color are saved (in this browser's localStorage).
+        const THEME_STORAGE_KEY = 'stravaOfflineTheme';
+        const THEMES = [
+            { id: 'classic',  name: 'Classic',  bg: '#f4f7fa', accent: '#1e88e5', dark: false },
+            { id: 'midnight', name: 'Midnight', bg: '#0a1220', accent: '#4aa3f5', dark: true },
+            { id: 'graphite', name: 'Graphite', bg: '#121316', accent: '#f5a524', dark: true },
+            { id: 'forest',   name: 'Forest',   bg: '#f1f7f3', accent: '#1b7f45', dark: false },
+            { id: 'sunset',   name: 'Sunset',   bg: '#fbf6f1', accent: '#cf4a08', dark: false },
+            { id: 'violet',   name: 'Violet',   bg: '#f5f3fb', accent: '#6d4aff', dark: false }
+        ];
+        let themeState = { theme: 'classic', accent: null };
+
+        // Colors the charts read when they are (re)built
+        const themeChart = {
+            tick: 'rgba(0, 0, 0, 0.5)',
+            grid: 'rgba(0, 0, 0, 0.05)',
+            legend: 'rgba(0, 0, 0, 0.7)',
+            rgb: '33, 150, 243',
+            primary(alpha) { return `rgba(${this.rgb}, ${alpha})`; }
+        };
+
+        function themeHexToRgb(hex) {
+            const m = /^#([0-9a-f]{6})$/i.exec(hex || '');
+            if (!m) return null;
+            const n = parseInt(m[1], 16);
+            return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+        }
+        function themeRgbToHex(rgb) { return '#' + rgb.map(v => v.toString(16).padStart(2, '0')).join(''); }
+        function themeMix(a, b, t) { return a.map((v, i) => Math.round(v + (b[i] - v) * t)); }
+        function themeLuminance(rgb) {
+            const c = rgb.map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+            return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+        }
+
+        function loadThemeState() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(THEME_STORAGE_KEY) || '{}') || {};
+                if (THEMES.some(t => t.id === saved.theme)) themeState.theme = saved.theme;
+                if (themeHexToRgb(saved.accent)) themeState.accent = saved.accent;
+            } catch (e) { /* storage unavailable: defaults */ }
+        }
+
+        function saveThemeState() {
+            try {
+                localStorage.setItem(THEME_STORAGE_KEY, JSON.stringify(themeState));
+            } catch (e) { /* storage unavailable: theme still applies this session */ }
+        }
+
+        function applyTheme() {
+            const root = document.documentElement;
+            const meta = THEMES.find(t => t.id === themeState.theme) || THEMES[0];
+            root.setAttribute('data-theme', meta.id);
+            ['--color-primary', '--color-primary-hover', '--color-primary-text', '--color-primary-rgb', '--color-on-primary']
+                .forEach(p => root.style.removeProperty(p));
+
+            const custom = themeHexToRgb(themeState.accent);
+            const accent = custom || themeHexToRgb(meta.accent);
+            if (custom) {
+                const white = [255, 255, 255], black = [0, 0, 0];
+                const lum = themeLuminance(custom);
+                root.style.setProperty('--color-primary', themeRgbToHex(custom));
+                root.style.setProperty('--color-primary-hover', themeRgbToHex(themeMix(custom, white, 0.14)));
+                root.style.setProperty('--color-primary-text', themeRgbToHex(meta.dark ? themeMix(custom, white, 0.35) : themeMix(custom, black, 0.28)));
+                root.style.setProperty('--color-primary-rgb', custom.join(', '));
+                root.style.setProperty('--color-on-primary', (1.05 / (lum + 0.05)) >= ((lum + 0.05) / 0.0604) ? '#ffffff' : '#0e1a2b');
+            }
+
+            // Classic keeps the chart blue it always had; other themes/custom accents follow the accent
+            themeChart.rgb = (!custom && meta.id === 'classic') ? '33, 150, 243' : accent.join(', ');
+            themeChart.tick = meta.dark ? 'rgba(234, 241, 250, 0.6)' : 'rgba(0, 0, 0, 0.5)';
+            themeChart.grid = meta.dark ? 'rgba(234, 241, 250, 0.08)' : 'rgba(0, 0, 0, 0.05)';
+            themeChart.legend = meta.dark ? 'rgba(234, 241, 250, 0.8)' : 'rgba(0, 0, 0, 0.7)';
+
+            document.querySelectorAll('#themeOptions .theme-swatch').forEach(btn =>
+                btn.setAttribute('aria-pressed', String(btn.dataset.theme === meta.id)));
+            document.getElementById('themeAccent').value = themeState.accent || meta.accent;
+            document.getElementById('themeReset').disabled = !themeState.accent;
+        }
+
+        // Rebuild charts so they pick up the new colors
+        function redrawThemedCharts() {
+            if (activities.length) updateMonthlyPerformance();
+            if (document.getElementById('goalsSection').style.display === 'block' && goalDefs().length) renderGoalHistory();
+        }
+
+        function initThemePicker() {
+            const options = document.getElementById('themeOptions');
+            options.innerHTML = THEMES.map(t =>
+                `<button type="button" class="theme-swatch" data-theme="${t.id}" aria-pressed="false" title="${t.name}">
+                    <span class="theme-dot" style="background: linear-gradient(135deg, ${t.bg} 50%, ${t.accent} 50%)"></span>${t.name}
+                </button>`).join('');
+
+            options.addEventListener('click', event => {
+                const btn = event.target.closest('.theme-swatch');
+                if (!btn) return;
+                themeState.theme = btn.dataset.theme;
+                themeState.accent = null; // a preset brings its own accent
+                applyTheme(); saveThemeState(); redrawThemedCharts();
+            });
+
+            const accentInput = document.getElementById('themeAccent');
+            accentInput.addEventListener('input', () => { themeState.accent = accentInput.value; applyTheme(); });
+            accentInput.addEventListener('change', () => { saveThemeState(); redrawThemedCharts(); });
+            document.getElementById('themeReset').addEventListener('click', () => {
+                themeState.accent = null;
+                applyTheme(); saveThemeState(); redrawThemedCharts();
+            });
+
+            const toggle = document.getElementById('themeToggle');
+            const panel = document.getElementById('themePanel');
+            const setOpen = open => { panel.hidden = !open; toggle.setAttribute('aria-expanded', String(open)); };
+            toggle.addEventListener('click', () => setOpen(panel.hidden));
+            document.addEventListener('click', e => { if (!panel.hidden && !e.target.closest('.theme-switcher')) setOpen(false); });
+            document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { setOpen(false); toggle.focus(); } });
+        }
+
+        loadThemeState();
+        initThemePicker();
+        applyTheme();
+
         // ---- Monthly goals ----
         // Only the target numbers are saved (in this browser's localStorage). Activity data is never stored.
         const GOALS_STORAGE_KEY = 'stravaOfflineGoals';
@@ -1845,7 +2183,7 @@
                     labels,
                     datasets: [
                         { type: 'bar', label: GOAL_METRICS[metric].label, data: values,
-                          backgroundColor: values.map(v => v >= target ? 'rgba(46,158,91,0.75)' : 'rgba(33,150,243,0.75)'), borderRadius: 6 },
+                          backgroundColor: values.map(v => v >= target ? 'rgba(46,158,91,0.75)' : themeChart.primary(0.75)), borderRadius: 6 },
                         { type: 'line', label: 'Goal', data: labels.map(() => target), borderColor: '#FF9800',
                           borderDash: [6, 4], borderWidth: 2, pointRadius: 0 }
                     ]
@@ -2372,11 +2710,11 @@
                     datasets: [{
                         label: 'Distance (km)',
                         data: distances,
-                        backgroundColor: 'rgba(33, 150, 243, 0.7)',
-                        borderColor: 'rgba(33, 150, 243, 1)',
+                        backgroundColor: themeChart.primary(0.7),
+                        borderColor: themeChart.primary(1),
                         borderWidth: 2,
                         borderRadius: 6,
-                        hoverBackgroundColor: 'rgba(33, 150, 243, 0.9)'
+                        hoverBackgroundColor: themeChart.primary(0.9)
                     }]
                 },
                 options: {
@@ -2399,11 +2737,11 @@
                     scales: {
                         y: {
                             beginAtZero: true,
-                            ticks: { color: 'rgba(0, 0, 0, 0.5)' },
-                            grid: { color: 'rgba(0, 0, 0, 0.05)' }
+                            ticks: { color: themeChart.tick },
+                            grid: { color: themeChart.grid }
                         },
                         x: {
-                            ticks: { color: 'rgba(0, 0, 0, 0.5)' },
+                            ticks: { color: themeChart.tick },
                             grid: { display: false }
                         }
                     }
@@ -2459,11 +2797,11 @@
                     scales: {
                         y: {
                             beginAtZero: true,
-                            ticks: { color: 'rgba(0, 0, 0, 0.5)' },
-                            grid: { color: 'rgba(0, 0, 0, 0.05)' }
+                            ticks: { color: themeChart.tick },
+                            grid: { color: themeChart.grid }
                         },
                         x: {
-                            ticks: { color: 'rgba(0, 0, 0, 0.5)' },
+                            ticks: { color: themeChart.tick },
                             grid: { display: false }
                         }
                     }
@@ -2501,7 +2839,7 @@
                     plugins: {
                         legend: {
                             position: 'bottom',
-                            labels: { color: 'rgba(0, 0, 0, 0.7)', padding: 12 }
+                            labels: { color: themeChart.legend, padding: 12 }
                         },
                         tooltip: {
                             backgroundColor: 'rgba(0, 0, 0, 0.8)',
@@ -2564,8 +2902,8 @@
                     },
                     scales: {
                         r: {
-                            ticks: { color: 'rgba(0, 0, 0, 0.5)' },
-                            grid: { color: 'rgba(0, 0, 0, 0.05)' }
+                            ticks: { color: themeChart.tick },
+                            grid: { color: themeChart.grid }
                         }
                     }
                 }
@@ -2587,11 +2925,11 @@
                     datasets: [{
                         label: 'Distance (km)',
                         data: distances,
-                        backgroundColor: 'rgba(33, 150, 243, 0.7)',
-                        borderColor: 'rgba(33, 150, 243, 1)',
+                        backgroundColor: themeChart.primary(0.7),
+                        borderColor: themeChart.primary(1),
                         borderWidth: 2,
                         borderRadius: 6,
-                        hoverBackgroundColor: 'rgba(33, 150, 243, 0.9)'
+                        hoverBackgroundColor: themeChart.primary(0.9)
                     }]
                 },
                 options: {
@@ -2612,11 +2950,11 @@
                     scales: {
                         y: {
                             beginAtZero: true,
-                            ticks: { color: 'rgba(0, 0, 0, 0.5)' },
-                            grid: { color: 'rgba(0, 0, 0, 0.05)' }
+                            ticks: { color: themeChart.tick },
+                            grid: { color: themeChart.grid }
                         },
                         x: {
-                            ticks: { color: 'rgba(0, 0, 0, 0.5)' },
+                            ticks: { color: themeChart.tick },
                             grid: { display: false }
                         }
                     }
@@ -2669,11 +3007,11 @@
                     scales: {
                         y: {
                             beginAtZero: true,
-                            ticks: { color: 'rgba(0, 0, 0, 0.5)' },
-                            grid: { color: 'rgba(0, 0, 0, 0.05)' }
+                            ticks: { color: themeChart.tick },
+                            grid: { color: themeChart.grid }
                         },
                         x: {
-                            ticks: { color: 'rgba(0, 0, 0, 0.5)' },
+                            ticks: { color: themeChart.tick },
                             grid: { display: false }
                         }
                     }
@@ -2727,7 +3065,7 @@
                     plugins: {
                         legend: {
                             position: 'bottom',
-                            labels: { color: 'rgba(0, 0, 0, 0.7)', padding: 12 }
+                            labels: { color: themeChart.legend, padding: 12 }
                         },
                         tooltip: {
                             backgroundColor: 'rgba(0, 0, 0, 0.8)',
@@ -2742,13 +3080,13 @@
                     scales: {
                         x: {
                             stacked: false,
-                            ticks: { color: 'rgba(0, 0, 0, 0.5)' },
+                            ticks: { color: themeChart.tick },
                             grid: { display: false }
                         },
                         y: {
                             stacked: false,
-                            ticks: { color: 'rgba(0, 0, 0, 0.5)' },
-                            grid: { color: 'rgba(0, 0, 0, 0.05)' }
+                            ticks: { color: themeChart.tick },
+                            grid: { color: themeChart.grid }
                         }
                     }
                 }
@@ -2803,11 +3141,11 @@
                     scales: {
                         y: {
                             beginAtZero: true,
-                            ticks: { color: 'rgba(0, 0, 0, 0.5)' },
-                            grid: { color: 'rgba(0, 0, 0, 0.05)' }
+                            ticks: { color: themeChart.tick },
+                            grid: { color: themeChart.grid }
                         },
                         x: {
-                            ticks: { color: 'rgba(0, 0, 0, 0.5)' },
+                            ticks: { color: themeChart.tick },
                             grid: { display: false }
                         }
                     }
